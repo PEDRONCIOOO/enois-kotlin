@@ -31,5 +31,6 @@ release/
 .env
 .env.local
 
-# Documento de arquitetura (referencia local, nunca sobe ao repo)
+# Docs locais (referencia, nunca sobem ao repo)
 ARCHITECTURE.md
+docs/plans/
