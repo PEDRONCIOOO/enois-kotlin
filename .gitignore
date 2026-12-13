@@ -1,0 +1,35 @@
+# Build
+build/
+.gradle/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+local.properties
+
+# Kotlin
+*.class
+*.jar
+*.war
+
+# Signing
+*.jks
+*.keystore
+release/
+
+# Logs
+*.log
+
+# Local
+.env
+.env.local
+
+# Documento de arquitetura (referencia local, nunca sobe ao repo)
+ARCHITECTURE.md
