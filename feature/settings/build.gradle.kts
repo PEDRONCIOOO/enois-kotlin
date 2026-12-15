@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "br.com.enois.feature.settings"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26
