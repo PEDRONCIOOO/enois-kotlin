@@ -33,6 +33,6 @@ dependencies {
     testRuntimeOnly(libs.junit5.launcher)
 }
 
-tasks.withType<Test> {
+tasks.withType<Test>().configureEach {
     useJUnitPlatform()
 }

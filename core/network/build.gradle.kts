@@ -51,6 +51,6 @@ dependencies {
     testImplementation(libs.okhttp.mockwebserver)
 }
 
-tasks.withType<Test> {
+tasks.withType<Test>().configureEach {
     useJUnitPlatform()
 }
