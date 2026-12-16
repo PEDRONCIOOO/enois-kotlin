@@ -47,7 +47,7 @@ dependencies {
     testImplementation(libs.junit5.api)
     testRuntimeOnly(libs.junit5.engine)
     testImplementation(libs.mockk)
-    testImplementation(libs.okhttp) // MockWebServer is in okhttp
+    testImplementation(libs.okhttp.mockwebserver)
 }
 
 tasks.withType<Test> {
