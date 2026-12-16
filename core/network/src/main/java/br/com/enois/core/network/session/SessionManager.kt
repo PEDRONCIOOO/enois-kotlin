@@ -33,6 +33,18 @@ class SessionManager @Inject constructor(
         get() = prefs.getLong(KEY_EXPIRES_AT, 0L)
         set(value) = prefs.edit().putLong(KEY_EXPIRES_AT, value).apply()
 
+    var refreshToken: String?
+        get() = prefs.getString(KEY_REFRESH_TOKEN, null)
+        set(value) = prefs.edit().putString(KEY_REFRESH_TOKEN, value).apply()
+
+    var refreshExpiresAt: Long
+        get() = prefs.getLong(KEY_REFRESH_EXPIRES_AT, 0L)
+        set(value) = prefs.edit().putLong(KEY_REFRESH_EXPIRES_AT, value).apply()
+
+    var userId: String?
+        get() = prefs.getString(KEY_USER_ID, null)
+        set(value) = prefs.edit().putString(KEY_USER_ID, value).apply()
+
     val deviceId: String
         get() {
             val existing = prefs.getString(KEY_DEVICE_ID, null)
@@ -48,12 +60,18 @@ class SessionManager @Inject constructor(
         prefs.edit()
             .remove(KEY_SESSION_TOKEN)
             .remove(KEY_EXPIRES_AT)
+            .remove(KEY_REFRESH_TOKEN)
+            .remove(KEY_REFRESH_EXPIRES_AT)
+            .remove(KEY_USER_ID)
             .apply()
     }
 
     companion object {
         private const val KEY_SESSION_TOKEN = "session_token"
         private const val KEY_EXPIRES_AT = "expires_at"
+        private const val KEY_REFRESH_TOKEN = "refresh_token"
+        private const val KEY_REFRESH_EXPIRES_AT = "refresh_expires_at"
+        private const val KEY_USER_ID = "user_id"
         private const val KEY_DEVICE_ID = "device_id"
     }
 }

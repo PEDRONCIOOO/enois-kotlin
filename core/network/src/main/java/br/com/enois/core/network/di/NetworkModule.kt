@@ -4,6 +4,7 @@ import br.com.enois.core.network.BuildConfig
 import br.com.enois.core.network.interceptor.AuthInterceptor
 import br.com.enois.core.network.interceptor.HeadersInterceptor
 import br.com.enois.core.network.interceptor.RefreshAuthenticator
+import br.com.enois.core.network.interceptor.TokenExtractorInterceptor
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -35,9 +36,11 @@ object NetworkModule {
         authInterceptor: AuthInterceptor,
         headersInterceptor: HeadersInterceptor,
         refreshAuthenticator: RefreshAuthenticator,
+        tokenExtractor: TokenExtractorInterceptor,
     ): OkHttpClient = OkHttpClient.Builder()
         .addInterceptor(headersInterceptor)
         .addInterceptor(authInterceptor)
+        .addNetworkInterceptor(tokenExtractor)
         .addInterceptor(
             HttpLoggingInterceptor().apply {
                 level = if (BuildConfig.DEBUG) {
