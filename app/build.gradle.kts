@@ -9,12 +9,12 @@ plugins {
 
 android {
     namespace = "br.com.enois"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.socialcoisa.rede"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
     }
