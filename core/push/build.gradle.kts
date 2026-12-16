@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "br.com.enois.core.push"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 26

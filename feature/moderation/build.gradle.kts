@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "br.com.enois.feature.moderation"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 26
