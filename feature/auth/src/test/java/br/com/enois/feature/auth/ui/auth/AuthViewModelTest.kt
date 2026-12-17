@@ -5,6 +5,7 @@ import br.com.enois.feature.auth.domain.model.AuthSession
 import br.com.enois.feature.auth.domain.model.AuthUser
 import br.com.enois.feature.auth.domain.model.LoginResult
 import br.com.enois.feature.auth.domain.model.SignupResult
+import br.com.enois.feature.auth.domain.repository.AuthRepository
 import br.com.enois.feature.auth.domain.usecase.LoginUseCase
 import br.com.enois.feature.auth.domain.usecase.SignupUseCase
 import io.mockk.coEvery
@@ -28,6 +29,7 @@ class AuthViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var loginUseCase: LoginUseCase
     private lateinit var signupUseCase: SignupUseCase
+    private lateinit var repository: AuthRepository
     private lateinit var viewModel: AuthViewModel
 
     private val fakeUser = AuthUser(
@@ -51,7 +53,8 @@ class AuthViewModelTest {
         Dispatchers.setMain(testDispatcher)
         loginUseCase = mockk()
         signupUseCase = mockk()
-        viewModel = AuthViewModel(loginUseCase, signupUseCase)
+        repository = mockk(relaxed = true)
+        viewModel = AuthViewModel(loginUseCase, signupUseCase, repository)
     }
 
     @AfterEach
