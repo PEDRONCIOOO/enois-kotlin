@@ -4,6 +4,7 @@ import br.com.enois.feature.feed.data.api.FeedApi
 import br.com.enois.feature.feed.data.dto.CommentRequest
 import br.com.enois.feature.feed.data.dto.PublishPostRequest
 import br.com.enois.feature.feed.data.dto.ReactionRequest
+import br.com.enois.feature.feed.data.dto.ReactionsListDto
 import br.com.enois.feature.feed.data.mapper.toDomain
 import br.com.enois.feature.feed.data.mapper.toPosts
 import br.com.enois.feature.feed.domain.model.Comment
@@ -48,4 +49,6 @@ class FeedRepositoryImpl @Inject constructor(
     override suspend fun savePost(postId: String) = api.savePost(postId)
 
     override suspend fun unsavePost(postId: String) = api.unsavePost(postId)
+
+    override suspend fun getReactions(postId: String): ReactionsListDto = api.getReactions(postId)
 }

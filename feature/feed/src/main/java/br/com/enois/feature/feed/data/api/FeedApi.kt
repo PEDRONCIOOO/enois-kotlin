@@ -7,6 +7,7 @@ import br.com.enois.feature.feed.data.dto.FeedResponseDto
 import br.com.enois.feature.feed.data.dto.PostDto
 import br.com.enois.feature.feed.data.dto.PublishPostRequest
 import br.com.enois.feature.feed.data.dto.ReactionRequest
+import br.com.enois.feature.feed.data.dto.ReactionsListDto
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -49,6 +50,9 @@ interface FeedApi {
 
     @DELETE("feed/posts/{postId}/reactions")
     suspend fun removeReaction(@Path("postId") postId: String)
+
+    @GET("feed/posts/{postId}/reactions")
+    suspend fun getReactions(@Path("postId") postId: String): ReactionsListDto
 
     @POST("feed/posts/{postId}/saves")
     suspend fun savePost(@Path("postId") postId: String)

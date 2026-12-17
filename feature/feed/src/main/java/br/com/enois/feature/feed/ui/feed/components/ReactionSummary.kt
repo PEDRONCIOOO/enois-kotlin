@@ -1,6 +1,7 @@
 package br.com.enois.feature.feed.ui.feed.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -24,6 +25,7 @@ fun ReactionSummary(
     reactionCount: Long,
     commentCount: Long,
     saveCount: Long,
+    onReactionsClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     if (reactionCount == 0L && commentCount == 0L && saveCount == 0L) return
@@ -40,7 +42,10 @@ fun ReactionSummary(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = if (onReactionsClick != null && reactionCount > 0) Modifier.clickable(onClick = onReactionsClick) else Modifier,
+        ) {
             topEmojis.forEachIndexed { index, emoji ->
                 Box(
                     modifier = Modifier

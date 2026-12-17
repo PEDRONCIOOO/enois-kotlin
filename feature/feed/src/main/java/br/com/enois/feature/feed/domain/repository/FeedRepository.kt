@@ -3,6 +3,7 @@ package br.com.enois.feature.feed.domain.repository
 import br.com.enois.feature.feed.domain.model.Comment
 import br.com.enois.feature.feed.domain.model.CommentsPage
 import br.com.enois.feature.feed.domain.model.FeedPage
+import br.com.enois.feature.feed.data.dto.ReactionsListDto
 import br.com.enois.feature.feed.domain.model.Post
 
 interface FeedRepository {
@@ -16,4 +17,5 @@ interface FeedRepository {
     suspend fun removeReaction(postId: String)
     suspend fun savePost(postId: String)
     suspend fun unsavePost(postId: String)
+    suspend fun getReactions(postId: String): ReactionsListDto
 }

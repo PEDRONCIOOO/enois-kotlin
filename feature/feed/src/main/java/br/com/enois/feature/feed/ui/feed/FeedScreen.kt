@@ -36,6 +36,7 @@ import br.com.enois.feature.feed.ui.feed.components.ComposerLauncher
 import br.com.enois.feature.feed.ui.feed.components.FeedTabBar
 import br.com.enois.feature.feed.ui.feed.components.PostCard
 import br.com.enois.feature.feed.ui.reactions.ReactionPicker
+import br.com.enois.feature.feed.ui.reactions.ReactionsDialog
 
 @Composable
 fun FeedScreen(
@@ -47,6 +48,9 @@ fun FeedScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lazyListState = rememberLazyListState()
     var reactionPickerPostId by remember { mutableStateOf<String?>(null) }
+    var reactionsDialogPostId by remember { mutableStateOf<String?>(null) }
+    val reactionsData by viewModel.reactionsData.collectAsStateWithLifecycle()
+    val reactionsLoading by viewModel.reactionsLoading.collectAsStateWithLifecycle()
 
     // Load more trigger
     LaunchedEffect(lazyListState) {
@@ -118,6 +122,10 @@ fun FeedScreen(
                         onShareClick = { /* TODO */ },
                         onSaveClick = { viewModel.toggleSave(post.id) },
                         onAuthorClick = { onAuthorClick(post.authorId) },
+                        onShowReactions = {
+                            reactionsDialogPostId = post.id
+                            viewModel.fetchReactions(post.id)
+                        },
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                     )
                 }
@@ -136,6 +144,19 @@ fun FeedScreen(
                 }
             }
         }
+    }
+
+    // Reactions list dialog ("Quem reagiu")
+    if (reactionsDialogPostId != null) {
+        ReactionsDialog(
+            reactionsData = reactionsData,
+            isLoading = reactionsLoading,
+            currentUserId = null,
+            onDismiss = {
+                reactionsDialogPostId = null
+                viewModel.clearReactions()
+            },
+        )
     }
 
     // Reaction picker dialog

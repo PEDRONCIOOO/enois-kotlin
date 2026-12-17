@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.enois.feature.feed.domain.model.FeedTab
 import br.com.enois.feature.feed.domain.model.Post
+import br.com.enois.feature.feed.data.dto.ReactionsListDto
+import br.com.enois.feature.feed.domain.repository.FeedRepository
 import br.com.enois.feature.feed.domain.usecase.GetFeedUseCase
 import br.com.enois.feature.feed.domain.usecase.ReactToPostUseCase
 import br.com.enois.feature.feed.domain.usecase.SavePostUseCase
@@ -19,10 +21,35 @@ class FeedViewModel @Inject constructor(
     private val getFeed: GetFeedUseCase,
     private val reactToPost: ReactToPostUseCase,
     private val savePost: SavePostUseCase,
+    private val repository: FeedRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(FeedUiState())
     val state: StateFlow<FeedUiState> = _state
+
+    private val _reactionsData = MutableStateFlow<ReactionsListDto?>(null)
+    val reactionsData: StateFlow<ReactionsListDto?> = _reactionsData
+
+    private val _reactionsLoading = MutableStateFlow(false)
+    val reactionsLoading: StateFlow<Boolean> = _reactionsLoading
+
+    fun fetchReactions(postId: String) {
+        viewModelScope.launch {
+            _reactionsLoading.value = true
+            _reactionsData.value = null
+            try {
+                _reactionsData.value = repository.getReactions(postId)
+            } catch (_: Exception) {
+                _reactionsData.value = null
+            } finally {
+                _reactionsLoading.value = false
+            }
+        }
+    }
+
+    fun clearReactions() {
+        _reactionsData.value = null
+    }
 
     init {
         loadFeed()

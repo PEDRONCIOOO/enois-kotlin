@@ -24,6 +24,7 @@ fun PostCard(
     onShareClick: () -> Unit,
     onSaveClick: () -> Unit,
     onAuthorClick: () -> Unit,
+    onShowReactions: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     EnoisCard(
@@ -62,6 +63,7 @@ fun PostCard(
                 reactionCount = post.reactionCount,
                 commentCount = post.commentCount,
                 saveCount = post.saveCount,
+                onReactionsClick = onShowReactions,
             )
 
             Spacer(modifier = Modifier.height(8.dp))
