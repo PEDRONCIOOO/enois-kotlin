@@ -21,6 +21,9 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,6 +35,7 @@ import br.com.enois.core.ui.LoadingScreen
 import br.com.enois.feature.feed.ui.feed.components.ComposerLauncher
 import br.com.enois.feature.feed.ui.feed.components.FeedTabBar
 import br.com.enois.feature.feed.ui.feed.components.PostCard
+import br.com.enois.feature.feed.ui.reactions.ReactionPicker
 
 @Composable
 fun FeedScreen(
@@ -42,6 +46,7 @@ fun FeedScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lazyListState = rememberLazyListState()
+    var reactionPickerPostId by remember { mutableStateOf<String?>(null) }
 
     // Load more trigger
     LaunchedEffect(lazyListState) {
@@ -108,7 +113,7 @@ fun FeedScreen(
                     PostCard(
                         post = post,
                         onPostClick = { onPostClick(post.id) },
-                        onReactClick = { viewModel.toggleReaction(post.id, "LIKE") },
+                        onReactClick = { reactionPickerPostId = post.id },
                         onCommentClick = { onPostClick(post.id) },
                         onShareClick = { /* TODO */ },
                         onSaveClick = { viewModel.toggleSave(post.id) },
@@ -131,5 +136,18 @@ fun FeedScreen(
                 }
             }
         }
+    }
+
+    // Reaction picker dialog
+    reactionPickerPostId?.let { postId ->
+        val post = state.posts.find { it.id == postId }
+        ReactionPicker(
+            currentReaction = post?.currentUserReaction,
+            onReact = { type -> viewModel.toggleReaction(postId, type) },
+            onRemoveReaction = {
+                post?.currentUserReaction?.let { viewModel.toggleReaction(postId, it) }
+            },
+            onDismiss = { reactionPickerPostId = null },
+        )
     }
 }

@@ -21,6 +21,9 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -30,6 +33,7 @@ import br.com.enois.core.ui.LoadingScreen
 import br.com.enois.feature.feed.ui.detail.components.CommentComposer
 import br.com.enois.feature.feed.ui.detail.components.CommentsList
 import br.com.enois.feature.feed.ui.feed.components.PostCard
+import br.com.enois.feature.feed.ui.reactions.ReactionPicker
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,6 +44,7 @@ fun PostDetailScreen(
     viewModel: PostDetailViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    var showReactionPicker by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -72,7 +77,7 @@ fun PostDetailScreen(
                         post = post,
                         compact = false,
                         onPostClick = {},
-                        onReactClick = { viewModel.toggleReaction("LIKE") },
+                        onReactClick = { showReactionPicker = true },
                         onCommentClick = {},
                         onShareClick = {},
                         onSaveClick = {},
@@ -121,5 +126,16 @@ fun PostDetailScreen(
                 }
             }
         }
+    }
+
+    if (showReactionPicker) {
+        ReactionPicker(
+            currentReaction = state.post?.currentUserReaction,
+            onReact = { type -> viewModel.toggleReaction(type) },
+            onRemoveReaction = {
+                state.post?.currentUserReaction?.let { viewModel.toggleReaction(it) }
+            },
+            onDismiss = { showReactionPicker = false },
+        )
     }
 }
