@@ -20,12 +20,14 @@ sealed class AuthNavAction {
     data class Go2fa(val challengeId: String, val method: String) : AuthNavAction()
     data class GoResetExpired(val token: String) : AuthNavAction()
     data class GoVerifyEmail(val email: String) : AuthNavAction()
+    data class LaunchUrl(val url: String) : AuthNavAction()
 }
 
 @HiltViewModel
 class AuthViewModel @Inject constructor(
     private val loginUseCase: LoginUseCase,
     private val signupUseCase: SignupUseCase,
+    private val repository: br.com.enois.feature.auth.domain.repository.AuthRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AuthUiState())
@@ -45,7 +47,37 @@ class AuthViewModel @Inject constructor(
             is AuthEvent.BirthDateChanged -> _state.update { it.copy(birthDate = event.value) }
             is AuthEvent.SubmitLogin -> submitLogin()
             is AuthEvent.SubmitSignup -> submitSignup()
+            is AuthEvent.StartOAuth -> startOAuth(event.provider)
+            is AuthEvent.CheckSessionOnResume -> checkSessionOnResume()
             is AuthEvent.DismissError -> _state.update { it.copy(error = null) }
+        }
+    }
+
+    private fun startOAuth(provider: String) {
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true, error = null) }
+            try {
+                val url = repository.getOAuthUrl(provider)
+                _navAction.emit(AuthNavAction.LaunchUrl(url))
+            } catch (e: Exception) {
+                _state.update { it.copy(error = e.message ?: "Erro ao conectar com provedor") }
+            } finally {
+                _state.update { it.copy(isLoading = false) }
+            }
+        }
+    }
+
+    private fun checkSessionOnResume() {
+        viewModelScope.launch {
+            try {
+                if (repository.isLoggedIn()) {
+                    val user = repository.getCurrentUser()
+                    if (user.onboardingCompleted) _navAction.emit(AuthNavAction.GoHome)
+                    else _navAction.emit(AuthNavAction.GoOnboarding)
+                }
+            } catch (_: Exception) {
+                // Nao logou via OAuth, ignora
+            }
         }
     }
 

@@ -86,8 +86,6 @@ fun EnoisNavGraph() {
                     navController.navigate(ResetPasswordRoute(token))
                 },
                 onForgotPasswordClick = { navController.navigate(ForgotPasswordRoute) },
-                onGoogleLogin = { /* TODO: OAuth */ },
-                onLinkedInLogin = { /* TODO: OAuth */ },
             )
         }
 

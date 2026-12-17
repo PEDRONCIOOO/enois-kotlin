@@ -12,6 +12,9 @@ sealed class AuthEvent {
     data class SignupPasswordChanged(val value: String) : AuthEvent()
     data class BirthDateChanged(val value: String) : AuthEvent()
     data object SubmitSignup : AuthEvent()
+    // OAuth
+    data class StartOAuth(val provider: String) : AuthEvent()
+    data object CheckSessionOnResume : AuthEvent()
     // Common
     data object DismissError : AuthEvent()
 }

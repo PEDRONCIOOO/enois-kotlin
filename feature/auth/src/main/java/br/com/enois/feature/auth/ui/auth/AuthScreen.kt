@@ -1,5 +1,7 @@
 package br.com.enois.feature.auth.ui.auth
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,14 +18,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import br.com.enois.core.ui.OrDivider
 import br.com.enois.core.ui.SocialLoginButtons
 import br.com.enois.feature.auth.ui.auth.components.EmailPendingContent
@@ -38,16 +45,27 @@ fun AuthScreen(
     onNavigateTo2fa: (String, String) -> Unit,
     onNavigateToResetPassword: (String) -> Unit,
     onForgotPasswordClick: () -> Unit,
-    onGoogleLogin: () -> Unit,
-    onLinkedInLogin: () -> Unit,
     viewModel: AuthViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
 
     LaunchedEffect(Unit) {
         if (initialTab != AuthTab.LOGIN) {
             viewModel.onEvent(AuthEvent.TabChanged(initialTab))
         }
+    }
+
+    // Ao voltar do browser (OAuth), verifica se a sessao foi criada
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.onEvent(AuthEvent.CheckSessionOnResume)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     LaunchedEffect(Unit) {
@@ -58,6 +76,10 @@ fun AuthScreen(
                 is AuthNavAction.Go2fa -> onNavigateTo2fa(action.challengeId, action.method)
                 is AuthNavAction.GoResetExpired -> onNavigateToResetPassword(action.token)
                 is AuthNavAction.GoVerifyEmail -> { /* handled via pendingVerificationEmail state */ }
+                is AuthNavAction.LaunchUrl -> {
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(action.url))
+                    context.startActivity(intent)
+                }
             }
         }
     }
@@ -110,8 +132,8 @@ fun AuthScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         SocialLoginButtons(
-            onGoogleClick = onGoogleLogin,
-            onLinkedInClick = onLinkedInLogin,
+            onGoogleClick = { viewModel.onEvent(AuthEvent.StartOAuth("google")) },
+            onLinkedInClick = { viewModel.onEvent(AuthEvent.StartOAuth("linkedin")) },
             isSignup = !isLogin,
         )
 
