@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         minSdk = 26
-        buildConfigField("String", "API_BASE_URL", "\"https://enois-qa.b7cloud.tech/api/\"")
+        buildConfigField("String", "API_BASE_URL", "\"https://enois-api-qa.b7cloud.tech/api/\"")
     }
 
     buildFeatures {

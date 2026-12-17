@@ -16,7 +16,8 @@ class HeadersInterceptor @Inject constructor(
         val builder = request.newBuilder()
             .header("X-CSRF-Protection", "1")
             .header("X-Device-Id", session.deviceId)
-            .header("X-Client-Origin", "android://com.socialcoisa.rede")
+            // TODO: cadastrar android://com.socialcoisa.rede no backend e trocar de volta
+            .header("Origin", "https://enois-qa.b7cloud.tech")
 
         val method = request.method
         if (method == "POST" || method == "PUT" || method == "DELETE" || method == "PATCH") {
