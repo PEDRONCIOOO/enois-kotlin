@@ -63,11 +63,43 @@ Autenticação completa contra o backend QA.
 
 ---
 
-## Fase 2: Feed e Posts — PRÓXIMA
+## Fase 2: Feed e Posts (17 Dez 2026) ✅
 
-8 telas: Feed principal, detalhe do post, compositor, comentários, reações, mídia, link preview, compartilhar.
+Feed funcional com posts reais do backend QA.
 
-Infra necessária: renderizador rich text, upload de mídia (S3 signed URLs), infinite scroll, pull-to-refresh, optimistic updates.
+**Feito:**
+-> feature:feed módulo completo (data + domain + UI layers)
+-> DTOs (PostDto, CommentDto, FeedResponseDto, requests)
+-> FeedApi Retrofit (11 endpoints: feed, posts, comments, reactions, saves)
+-> Domain models (Post, Comment, PostType, FeedTab, ReactionType, Media)
+-> Repository + 7 use cases + DI module
+-> PostCard (autor, conteúdo, media grid, contadores, actions bar)
+-> FeedScreen com LazyColumn, infinite scroll (sentinel), pull-to-refresh, 4 tabs
+-> PostDetailScreen com lista de comentários e composer
+-> PostComposerSheet (BottomSheet com seletor de tipo e campo de texto)
+-> ReactionPicker (grid de 12 emojis com toggle)
+-> Share nativo (Intent.ACTION_SEND com URL do post)
+-> ComposerLauncher (avatar + botão "Publicar")
+-> Optimistic updates para reações e saves
+-> Nav graph: HomeRoute → FeedScreen, PostDetailRoute → detail
+-> Testes: GetFeedUseCase (2) + FeedViewModel (8) = 10 testes
+-> CI verde
+
+**Pendente (não bloqueia Fase 3):**
+-> Upload de mídia (signed URLs + file upload para CDN)
+-> Rich text rendering (Markdown, @menções, links clicáveis)
+-> Link preview (OG tags)
+-> Video player real (placeholder com ícone play)
+-> Polls (enquetes)
+-> Drafts e posts agendados
+-> Reposts com opinião
+-> Scroll restoration ao voltar do detail
+
+---
+
+## Fase 3: Perfil e Identidade — PRÓXIMA
+
+8 telas: Meu perfil, perfil de outro, editar perfil, fotos, perfil profissional, troca de contexto, selos.
 
 ---
 
