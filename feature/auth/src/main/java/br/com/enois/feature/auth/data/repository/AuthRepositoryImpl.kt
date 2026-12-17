@@ -17,17 +17,28 @@ import br.com.enois.feature.auth.domain.model.AuthUser
 import br.com.enois.feature.auth.domain.model.LoginResult
 import br.com.enois.feature.auth.domain.model.SignupResult
 import br.com.enois.feature.auth.domain.repository.AuthRepository
+import kotlinx.serialization.json.Json
 import java.time.Instant
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
     private val api: AuthApi,
     private val session: SessionManager,
+    private val json: Json,
 ) : AuthRepository {
 
     override suspend fun login(email: String, password: String): LoginResult {
         val response = api.login(LoginRequest(email = email, password = password))
-        val dto = requireNotNull(response.body()) { "Login response body was null" }
+        if (!response.isSuccessful) {
+            val errorBody = response.errorBody()?.string()
+            val message = try {
+                errorBody?.let {
+                    json.decodeFromString<br.com.enois.core.common.ApiError>(it).message
+                }
+            } catch (_: Exception) { null }
+            throw RuntimeException(message ?: "Erro ao entrar (${response.code()})")
+        }
+        val dto = response.body() ?: throw RuntimeException("Resposta vazia do servidor")
         val result = dto.toLoginResult()
         if (result is LoginResult.Success) saveSession(dto)
         return result
