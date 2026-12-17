@@ -56,9 +56,10 @@ fun ReactionSummary(
             }
             if (reactionCount > 0) {
                 Text(
-                    text = "$reactionCount",
+                    text = if (topEmojis.isEmpty()) "$reactionCount reações" else "$reactionCount",
                     style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.offset(x = (-4 * topEmojis.size).dp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = if (topEmojis.isNotEmpty()) Modifier.offset(x = (-4 * topEmojis.size).dp) else Modifier,
                 )
             }
         }
