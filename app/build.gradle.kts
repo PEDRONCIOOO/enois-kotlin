@@ -53,6 +53,7 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":core:database"))
     implementation(project(":core:datastore"))
+    implementation(project(":feature:auth"))
 
     // Compose
     val bom = platform(libs.compose.bom)
