@@ -85,6 +85,13 @@ Feed funcional com posts reais do backend QA.
 -> Testes: GetFeedUseCase (2) + FeedViewModel (8) = 10 testes
 -> CI verde
 
+**Polimentos aplicados pós-plano:**
+-> Padding status bar no feed (WindowInsets.statusBars)
+-> ReactionSummary: "3 reações" em vez de "3" solto
+-> PostDetail: TopAppBar com cor, padding, dividers sutis
+-> ReactionPicker integrado (toca coração → abre seletor de 12 emojis)
+-> ReactionsDialog "Quem reagiu" (tabs por emoji + lista de users com avatar)
+
 **Pendente (não bloqueia Fase 3):**
 -> Upload de mídia (signed URLs + file upload para CDN)
 -> Rich text rendering (Markdown, @menções, links clicáveis)
@@ -94,6 +101,7 @@ Feed funcional com posts reais do backend QA.
 -> Drafts e posts agendados
 -> Reposts com opinião
 -> Scroll restoration ao voltar do detail
+-> Share nativo (botão conectado mas falta wiring no FeedScreen)
 
 ---
 
